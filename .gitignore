@@ -1,0 +1,14 @@
+# اعتماديات وملفات محلية
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# أسرار ومفاتيح: لا تُرفع أبدًا
+.env*
+*.pem
+*_ed25519
+keys/
+
+# خطة داخلية: الريبو عام
+docs/SEO-PLAN.md

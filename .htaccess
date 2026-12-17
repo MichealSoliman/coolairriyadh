@@ -1,0 +1,29 @@
+# ============================================================
+# Cool Air (coolairriyadh.com) - Hostinger / Apache / LiteSpeed
+# توحيد عنوان الموقع لمحركات البحث (نسخة واحدة فقط من كل صفحة)
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) تحويل www إلى النطاق بدون www (301 دائم)
+RewriteCond %{HTTP_HOST} ^www\.coolairriyadh\.com$ [NC]
+RewriteRule ^(.*)$ https://coolairriyadh.com/$1 [R=301,L]
+
+# 2) إزالة index.html من الروابط: /index.html -> /  و /blog/index.html -> /blog/
+RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 2.5) صفحات الأحياء انتقلت إلى مجلد /areas/ (تحويل دائم للروابط القديمة)
+RewriteRule ^(ac-services-(?:al-narjis|al-malqa|al-yasmin|hittin|al-arid|qurtubah)-riyadh)/?$ /areas/$1/ [R=301,L]
+
+# 3) منع الوصول لملفات التطوير إن تم رفعها بالخطأ
+RewriteRule ^(node_modules|src|docs)(/|$) - [F,L]
+RewriteRule (^|/)(package(-lock)?\.json|tailwind\.config\.js|postcss\.config\.js|README\.md)$ - [F,L]
+</IfModule>
+
+# صفحة الخطأ المخصصة (مع إرجاع كود 404 الصحيح)
+ErrorDocument 404 /404.html

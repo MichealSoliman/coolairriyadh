@@ -302,34 +302,63 @@ function initInquiryForm() {
  * جاهز لربط Google Tag Manager / GA4 عند إدخال المعرفات
  */
 function initConversionTracking() {
-  const trackableElements = document.querySelectorAll('[data-track-event]');
+  loadAnalytics();
 
-  trackableElements.forEach(el => {
-    el.addEventListener('click', () => {
-      const eventName = el.getAttribute('data-track-event');
-      const eventCategory = el.getAttribute('data-track-category') || 'interaction';
-      const eventLabel = el.getAttribute('data-track-label') || el.textContent.trim();
+  // تتبع موحد لكل روابط الاتصال وواتساب في الموقع (بدون الحاجة لوسم كل زر يدويًا)
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('a, button, [data-track-event]');
+    if (!el) return;
 
-      trackEvent(eventName, {
-        event_category: eventCategory,
-        event_label: eventLabel,
+    const href = el.getAttribute('href') || '';
+    const label = (el.getAttribute('data-track-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    const base = { link_text: label, page_path: window.location.pathname };
+
+    if (href.startsWith('tel:')) {
+      trackEvent('click_call', { ...base, link_url: href });
+    } else if (/wa\.me|api\.whatsapp\.com|whatsapp:/.test(href)) {
+      trackEvent('click_whatsapp', { ...base, link_url: href.split('?')[0] });
+    } else if (el.hasAttribute('data-track-event')) {
+      trackEvent(el.getAttribute('data-track-event'), {
+        ...base,
+        event_category: el.getAttribute('data-track-category') || 'interaction',
       });
-    });
+    }
   });
 }
 
+/**
+ * تحميل GA4 أو GTM تلقائيًا عند إدخال المعرف في js/config.js
+ */
+function loadAnalytics() {
+  if (typeof SITE_CONFIG === 'undefined' || !SITE_CONFIG.analytics) return;
+  const { ga4Id, gtmId } = SITE_CONFIG.analytics;
+
+  if (gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+    document.head.appendChild(s);
+  } else if (ga4Id && /^G-[A-Z0-9]+$/.test(ga4Id)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4Id);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
+    document.head.appendChild(s);
+  }
+}
+
 function trackEvent(eventName, params = {}) {
-  // فحص توفر Google Tag Manager أو Google Analytics
-  if (typeof window.dataLayer !== 'undefined') {
-    window.dataLayer.push({
-      event: eventName,
-      ...params,
-      timestamp: new Date().toISOString()
-    });
-  } else if (typeof window.gtag === 'function') {
+  // GA4 مباشرة عبر gtag (الأولوية)، ثم GTM عبر dataLayer
+  if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, params);
+  } else if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: eventName, ...params });
   } else {
-    // بيئة التطوير
     console.info(`[Analytics Event Tracked]: ${eventName}`, params);
   }
 }

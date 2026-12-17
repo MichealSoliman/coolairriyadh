@@ -2,18 +2,7 @@
 module.exports = {
   content: [
     "./*.html",
-    "./our-services/**/*.html",
-    "./about-us/**/*.html",
-    "./contact-us/**/*.html",
-    "./ac-cleaning-riyadh/**/*.html",
-    "./air-conditioner-maintenance-riyadh/**/*.html",
-    "./ac-freon-recharging-riyadh/**/*.html",
-    "./ac-copper-piping-riyadh/**/*.html",
-    "./ac-installation-riyadh/**/*.html",
-    "./ac-sanitization-riyadh/**/*.html",
-    "./terms/**/*.html",
-    "./privacy-policy/**/*.html",
-    "./blog/**/*.html",
+    "./!(node_modules|src|docs)/**/*.html",
     "./js/**/*.js",
     "./src/**/*.{html,js}"
   ],

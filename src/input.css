@@ -112,3 +112,16 @@ select:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* أدوات مستخدمة في الصفحات وغير موجودة في Tailwind v3 الافتراضي
+   (تُكتب بعد كل شيء حتى لا تُلغى، مع إعادة sm:py-24 بعد py-18) */
+.h-13 { height: 3.25rem; }
+.py-18 { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(16, 36, 58, .05); }
+.aspect-4\/3 { aspect-ratio: 4 / 3; }
+.focus\:outline-hidden:focus { outline: 2px solid transparent; outline-offset: 2px; }
+@media (min-width: 640px) {
+  .sm\:h-13 { height: 3.25rem; }
+  .sm\:py-18 { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .sm\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+}
