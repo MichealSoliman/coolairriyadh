@@ -275,6 +275,15 @@ function schema(t) {
   }, null, 2);
 }
 
+// أدلة مرتبطة بكل نوع (روابط داخلية)
+const GUIDES = {
+  'split-ac-maintenance-riyadh': [['/blog/causes-of-ac-not-cooling-riyadh/', 'المكيف السبليت لا يبرد'], ['/blog/ac-water-leaking-inside-causes/', 'المكيف ينقط ماء'], ['/blog/ac-loud-noise-causes/', 'المكيف يصدر صوت عالي'], ['/ac-btu-calculator-riyadh/', 'حاسبة قدرة المكيف BTU']],
+  'concealed-ac-maintenance-riyadh': [['/blog/split-vs-concealed-ac-comparison/', 'الفرق بين السبليت والمخفي'], ['/blog/ac-bad-smell-causes-and-solutions/', 'رائحة كريهة من المكيف'], ['/ac-btu-calculator-riyadh/', 'حاسبة قدرة المكيف BTU']],
+  'central-ac-maintenance-riyadh': [['/ac-maintenance-prices-riyadh/', 'أسعار صيانة المكيفات بالرياض'], ['/blog/choose-best-ac-company-riyadh/', 'كيف تختار شركة صيانة مكيفات'], ['/blog/ac-loud-noise-causes/', 'المكيف يصدر صوت عالي']],
+  'window-ac-maintenance-riyadh': [['/blog/ac-loud-noise-causes/', 'المكيف يصدر صوت عالي'], ['/blog/how-often-to-clean-ac-riyadh/', 'كم مرة ينظف المكيف سنويًا؟'], ['/ac-btu-calculator-riyadh/', 'حاسبة قدرة المكيف BTU']],
+  'cassette-ac-maintenance-riyadh': [['/blog/ac-bad-smell-causes-and-solutions/', 'رائحة كريهة من المكيف'], ['/blog/choose-best-ac-company-riyadh/', 'كيف تختار شركة صيانة مكيفات'], ['/areas/ac-services-al-aqiq-riyadh/', 'صيانة مكيفات حي العقيق']],
+};
+
 function main(t) {
   const wa = waLink(`السلام عليكم، أود الاستفسار عن صيانة ${t.name} في الرياض.`);
   const others = TYPES.filter((o) => o.slug !== t.slug);
@@ -429,6 +438,12 @@ ${t.faq.map(([q, a]) => `                    <div class="faq-item border border-
                 </div>
                 <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto mb-10">
 ${others.map((o) => `                    <a href="/${o.slug}/" class="px-5 py-3 rounded-xl border border-border bg-white text-sm font-bold text-primary hover:text-accent transition-colors">صيانة ${o.name}</a>`).join('\n')}
+                </div>
+                <div class="max-w-3xl mx-auto text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-primary">أدلة مفيدة عن ${t.name}</h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto mb-12">
+${(GUIDES[t.slug] || []).map(([h, l]) => `                    <a href="${h}" class="px-5 py-3 rounded-xl border border-border bg-white text-sm font-bold text-primary hover:text-accent transition-colors">${l}</a>`).join('\n')}
                 </div>
                 <div class="max-w-3xl mx-auto text-center mb-6">
                     <h2 class="text-xl sm:text-2xl font-bold text-primary">نخدم جميع مناطق الرياض</h2>

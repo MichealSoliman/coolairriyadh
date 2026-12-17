@@ -409,6 +409,7 @@ const POSTS = [
     ],
     related: [
       ['/air-conditioner-maintenance-riyadh/', 'صيانة وإصلاح المكيفات بالرياض'],
+      ['/blog/ac-loud-noise-causes/', 'المكيف يصدر صوت عالي: الأسباب والحل'],
       ['/blog/causes-of-ac-not-cooling-riyadh/', 'أسباب ضعف تبريد المكيف'],
       ['/split-ac-maintenance-riyadh/', 'صيانة مكيفات سبليت بالرياض'],
       ['/blog/reduce-ac-electricity-consumption-riyadh/', 'كيف تقلل استهلاك المكيف للكهرباء؟'],
