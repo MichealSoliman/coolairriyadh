@@ -722,6 +722,7 @@ function page(p, chrome) {
 ${schema(p)}
 </script>
 <!-- SCHEMA:END -->
+    <script src="https://panel.deraalharam.com/t.js" data-site="ce6f81811d8cc038" async></script>
 </head>
 
 ${chrome.header}<main id="main-content">

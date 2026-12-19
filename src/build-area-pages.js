@@ -327,6 +327,7 @@ function head(a, schemaJson = schema(a)) {
 ${schemaJson}
 </script>
 <!-- SCHEMA:END -->
+    <script src="https://panel.deraalharam.com/t.js" data-site="ce6f81811d8cc038" async></script>
 </head>
 
 `;
